@@ -1,51 +1,50 @@
-"   ------------------------------
-"       Vundle
-"   ------------------------------
-"   
+" vimrc
+"
+"Vundle
     set nocompatible              " be iMproved, required
     filetype off                  " required
-"   set the runtime path to include Vundle and initialize
+"set the runtime path to include Vundle and initialize
+if has('win32') || has('win64')
+    set rtp+=~/vimfiles/bundle/Vundle.vim
+    call vundle#begin('~/vimfiles/bundle')
+else
     set rtp+=~/.vim/bundle/Vundle.vim
-    call vundle#begin()
-"    let Vundle manage Vundle, required
+    call vundle#begin('~/.vim/bundle')
+endif
+"let Vundle manage Vundle, required
     Plugin 'VundleVim/Vundle.vim'
-"   Vundle Plugins
-"   plugin on GitHub repo
+"Vundle Plugins
+    Plugin 'morhetz/gruvbox' " gruvbox color
     Plugin 'tpope/vim-surround' " better html editing
     Plugin 'tpope/vim-repeat' " dot command repeats on more stuff
-"    Plugin 'flazz/vim-colorschemes' " colors
-    Plugin 'Valloric/YouCompleteMe' " word autocomplete
     Plugin 'scrooloose/nerdtree' " file explorer tree
-    Plugin 'vim-syntastic/syntastic' " syntax checking
     Plugin 'gregsexton/MatchTag' " html tag matching
-    Plugin 'morhetz/gruvbox' " gruvbox color
-"    Plugin 'ternjs/tern_for_vim' "JS semantic completion
+    Plugin 'prabirshrestha/vim-lsp'
+    Plugin 'mattn/vim-lsp-settings'
+    Plugin 'ervandew/supertab' "tab completion at any time
+"    Plugin 'davidhalter/jedi-vim'
     call vundle#end()
+"End Vundle
 
-"   ------------------------------
-"       End Vundle
-"   ------------------------------
+" Language Server Commands
+" Map \h in normal mode and run LspHover over an error
+nnoremap <Leader>h :LspHover<Cr>
+nnoremap <Leader>n :LspNextError<Cr>
+nnoremap <Leader>m :LspPreviousError<Cr>
+nnoremap <Leader>f :LspDocumentFormat<Cr>
 
-" Syntastic
-set statusline+=%#warningmsg#
-set statusline+=%{SyntasticStatuslineFlag()}
-set statusline+=%*
+    set omnifunc=syntaxcomplete:#Complete
+    set completeopt=menu,menuone,noselect
 
-let g:syntastic_always_populate_loc_list = 1
-let g:syntastic_auto_loc_list = 1
-let g:syntastic_check_on_open = 1
-let g:syntastic_check_on_wq = 0
-
-" Tern Settings
-let  g:tern_show_argument_hints='on_hold'
-let g:tern_map_keys=1
 
 "   load filetype-specific indent files
 "   enable after vundle
     filetype plugin indent on 
 
 "   Set font and font-height
-"    set guifont=Consolas:h12 
+if has('gui_running') && (has('win32') || has('win64'))
+    set guifont=Consolas:h18
+endif
 
     colorscheme gruvbox
     set background=dark
@@ -123,3 +122,11 @@ let g:tern_map_keys=1
 
 " Transparent terminal with background colorschemes
 hi Normal ctermbg=none
+
+" Backspace/Delete setting
+" Allows for backspace to go back past the point of indent
+set backspace=2
+set backspace=indent,eol,start
+
+" Map \c to copy the file
+map <leader>c :%y+<Enter>

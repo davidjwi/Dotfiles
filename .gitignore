@@ -1,2 +1,10 @@
 bundle/
 .config/google-chrome
+
+# Vim / Neovim runtime and backup files
+_viminfo
+.viminfo
+*.swp
+*.swo
+*~
+BACKUP__*
