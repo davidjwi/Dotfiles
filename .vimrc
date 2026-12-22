@@ -128,5 +128,11 @@ hi Normal ctermbg=none
 set backspace=2
 set backspace=indent,eol,start
 
-" Map \c to copy the file
-map <leader>c :%y+<Enter>
+" Map \C to copy the whole file to the system clipboard
+nnoremap <leader>C :%y+<Enter>
+
+" Map \c to copy to the system clipboard
+" Visual mode: \c copies the selection. Normal mode: \c takes a motion (\cc line, \ciw word)
+nnoremap <leader>c "+y
+nnoremap <leader>cc "+yy
+vnoremap <leader>c "+y
