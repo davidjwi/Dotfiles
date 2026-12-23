@@ -101,13 +101,11 @@ function Ensure-VimrcShim {
     Write-Host "Wrote _vimrc shim: $ShimPath -> $vimSourcePath"
 }
 
-Ensure-Junction -LinkPath (Join-Path $env:LOCALAPPDATA 'nvim') -Target (Join-Path $RepoRoot '.config\nvim')
-Ensure-Junction -LinkPath (Join-Path $HOME 'vimfiles') -Target (Join-Path $RepoRoot '.vim')
-Ensure-VimrcShim -ShimPath (Join-Path $HOME '_vimrc') -VimrcTarget (Join-Path $RepoRoot '.vimrc')
+Ensure-Junction -LinkPath (Join-Path $env:LOCALAPPDATA 'nvim') -Target (Join-Path $RepoRoot 'common\nvim\.config\nvim')
+Ensure-Junction -LinkPath (Join-Path $HOME 'vimfiles') -Target (Join-Path $RepoRoot 'common\vim\.vim')
+Ensure-VimrcShim -ShimPath (Join-Path $HOME '_vimrc') -VimrcTarget (Join-Path $RepoRoot 'common\vim\.vimrc')
 
 Write-Host ''
 Write-Host 'Next steps:'
 Write-Host '  - Neovim / Neovide: open nvim or neovide; lazy.nvim and Mason will install plugins and LSPs automatically.'
-Write-Host '  - Vim: if Vundle is not yet installed, run:'
-Write-Host '      git clone https://github.com/VundleVim/Vundle.vim.git "$HOME\vimfiles\bundle\Vundle.vim"'
-Write-Host '    then launch Vim and run :PluginInstall'
+Write-Host '  - Vim: open vim; vim-plug downloads itself and installs plugins on first launch (needs curl).'

@@ -1,0 +1,63 @@
+# General-purpose data compression with high compression ratio
+brew "xz"
+# Reference implementation for the Development Containers specification
+brew "devcontainer"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Language server for the Go language
+brew "gopls"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Secure hashing function
+brew "libb2"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Language Server for the Lua language
+brew "lua-language-server"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# No Nonsense Neovim Client in Rust
+brew "neovide"
+# Python version management
+brew "pyenv"
+# Static type checker for Python
+brew "pyright"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Tool Command Language
+brew "tcl-tk@8"
+# Vi 'workalike' with many additional features
+brew "vim"
+# General-purpose lossless data-compression library
+brew "zlib"
+# Command-line interface for 1Password
+cask "1password-cli"
+# Monospaced Adobe typeface designed for coding
+cask "font-source-code-pro"
+# Replacement for Docker Desktop
+cask "orbstack"
+# Open-source code editor
+cask "visual-studio-code"
+vscode "asvetliakov.vscode-neovim"
+vscode "gitlab.gitlab-workflow"
+vscode "golang.go"
+vscode "ms-pyright.pyright"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "vscodevim.vim"
+go "golang.org/x/tools/gopls"
+go "honnef.co/go/tools/cmd/staticcheck"
