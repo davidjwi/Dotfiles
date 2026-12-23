@@ -1,30 +1,31 @@
 " vimrc
 "
-"Vundle
-    set nocompatible              " be iMproved, required
-    filetype off                  " required
-"set the runtime path to include Vundle and initialize
+"Plugins (vim-plug)
+    set nocompatible
+" Plugins live outside ~/.vim so they never land in the dotfiles repo
 if has('win32') || has('win64')
-    set rtp+=~/vimfiles/bundle/Vundle.vim
-    call vundle#begin('~/vimfiles/bundle')
+    let s:data = expand('$LOCALAPPDATA/vim')
 else
-    set rtp+=~/.vim/bundle/Vundle.vim
-    call vundle#begin('~/.vim/bundle')
+    let s:data = expand('~/.local/share/vim')
 endif
-"let Vundle manage Vundle, required
-    Plugin 'VundleVim/Vundle.vim'
-"Vundle Plugins
-    Plugin 'morhetz/gruvbox' " gruvbox color
-    Plugin 'tpope/vim-surround' " better html editing
-    Plugin 'tpope/vim-repeat' " dot command repeats on more stuff
-    Plugin 'scrooloose/nerdtree' " file explorer tree
-    Plugin 'gregsexton/MatchTag' " html tag matching
-    Plugin 'prabirshrestha/vim-lsp'
-    Plugin 'mattn/vim-lsp-settings'
-    Plugin 'ervandew/supertab' "tab completion at any time
-"    Plugin 'davidhalter/jedi-vim'
-    call vundle#end()
-"End Vundle
+execute 'set runtimepath^=' . fnameescape(s:data)
+" Download vim-plug on first run, then install the plugins
+if empty(glob(s:data . '/autoload/plug.vim'))
+    silent execute '!curl -fLo ' . shellescape(s:data . '/autoload/plug.vim') . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+    autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+call plug#begin(s:data . '/plugged')
+    Plug 'morhetz/gruvbox' " gruvbox color
+    Plug 'tpope/vim-surround' " better html editing
+    Plug 'tpope/vim-repeat' " dot command repeats on more stuff
+    Plug 'scrooloose/nerdtree' " file explorer tree
+    Plug 'gregsexton/MatchTag' " html tag matching
+    Plug 'prabirshrestha/vim-lsp'
+    Plug 'mattn/vim-lsp-settings'
+    Plug 'ervandew/supertab' "tab completion at any time
+"    Plug 'davidhalter/jedi-vim'
+call plug#end()
+"End Plugins
 
 " Language Server Commands
 " Map \h in normal mode and run LspHover over an error
@@ -38,7 +39,7 @@ nnoremap <Leader>f :LspDocumentFormat<Cr>
 
 
 "   load filetype-specific indent files
-"   enable after vundle
+"   (plug#end already enables this)
     filetype plugin indent on 
 
 "   Set font and font-height
@@ -46,7 +47,7 @@ if has('gui_running') && (has('win32') || has('win64'))
     set guifont=Consolas:h18
 endif
 
-    colorscheme gruvbox
+    silent! colorscheme gruvbox " silent until the first PlugInstall finishes
     set background=dark
 
     set encoding=utf-8 

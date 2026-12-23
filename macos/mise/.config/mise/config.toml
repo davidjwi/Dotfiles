@@ -1,0 +1,3 @@
+# Host-level tools only. Projects pin their own versions in mise.toml.
+[tools]
+node = "lts"   # needed by Mason for pyright / ts_ls / html / cssls

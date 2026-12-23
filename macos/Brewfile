@@ -1,0 +1,25 @@
+# Host tools only. Language runtimes come from mise (per project) or dev containers.
+
+# Core CLI
+brew "git"
+brew "gh"
+brew "stow"
+brew "mise"
+brew "direnv"
+brew "jq"
+brew "ripgrep"
+brew "devcontainer"
+
+# Editors
+brew "neovim"
+brew "vim"
+cask "font-source-code-pro"   # used by the Vim/Neovim GUI configs
+
+# Containers (pick one)
+cask "orbstack"
+# brew "colima"; brew "docker"   # open-source alternative
+
+# Apps
+cask "visual-studio-code"
+cask "1password-cli"
+# cask "ollama"                  # only if you run local models
