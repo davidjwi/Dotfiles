@@ -13,6 +13,7 @@ brew "devcontainer"
 # Editors
 brew "neovim"
 brew "vim"
+brew "neovide"
 cask "font-source-code-pro"   # used by the Vim/Neovim GUI configs
 
 # Containers (pick one)
@@ -21,6 +22,16 @@ cask "orbstack"
 
 # Apps
 cask "visual-studio-code"
-vscode "ms-vscode-remote.remote-containers"
 cask "1password-cli"
 # cask "ollama"                  # only if you run local models
+
+# VS Code extensions
+vscode "asvetliakov.vscode-neovim"
+vscode "gitlab.gitlab-workflow"
+vscode "golang.go"
+vscode "ms-pyright.pyright"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-vscode-remote.remote-containers"
