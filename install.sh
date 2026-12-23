@@ -7,11 +7,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-COMMON=(zsh git vim nvim)
+COMMON=(zsh git vim nvim claude)
 
 backup() {  # move real (non-stow) files out of the way so stow can link them
   local f p dest
-  for f in .zshrc .bashrc .gitconfig .gitignore_global .vimrc .vim .config/nvim; do
+  for f in .zshrc .bashrc .gitconfig .gitignore_global .vimrc .vim .config/nvim .claude/CLAUDE.md; do
     p="$HOME/$f"
     [ -L "$p" ] && continue
     # a directory made by stow holds only symlinks; back it up only if it has real files
