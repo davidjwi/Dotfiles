@@ -1,0 +1,7 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  // Local image: run devcontainer/build.sh in the dotfiles repo first.
+  "image": "devbase:latest",
+  // Installs the tool versions pinned in the project's mise.toml, if any.
+  "postCreateCommand": "mise trust --all --yes && mise install --yes"
+}

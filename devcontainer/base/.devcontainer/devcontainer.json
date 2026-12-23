@@ -1,0 +1,27 @@
+// `devcontainer build` stores these settings in the image, so projects that use
+// the image get the firewall, user and Claude volume without repeating them.
+{
+  "name": "devbase",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "capAdd": ["NET_ADMIN", "NET_RAW"],
+  "mounts": [
+    "source=claude-config,target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    // Update by rebuilding the image; the firewall blocks the updater.
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  // First create: before project install steps run. Every start: rules don't
+  // survive a restart.
+  "onCreateCommand": "sudo /usr/local/bin/init-firewall.sh",
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code"],
+      "settings": { "terminal.integrated.defaultProfile.linux": "zsh" }
+    }
+  }
+}
