@@ -21,5 +21,6 @@ cask "orbstack"
 
 # Apps
 cask "visual-studio-code"
+vscode "ms-vscode-remote.remote-containers"
 cask "1password-cli"
 # cask "ollama"                  # only if you run local models
